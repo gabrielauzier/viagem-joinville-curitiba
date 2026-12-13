@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linha do tempo da viagem: Joinville e Curitiba</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--paper:#F5F2E9;--ink:#1C2A22;--ink2:#4B5A50;--acc:#1F5A41;--rule:#CFC9B6;--slot:#DCD6C4;--slot-ink:#3A463E;--trb:#F1DFA9;--trf:#5A4208;--trd:#8A6A12;--note:#7A5A0A;--tk:#E3DBC4}
+@media(prefers-color-scheme:dark){:root{--paper:#131C17;--ink:#E9EDE4;--ink2:#A8B5AB;--acc:#7FC29F;--rule:#2E3B33;--slot:#26332B;--slot-ink:#C5CFC7;--trb:#3B3112;--trf:#F0D98A;--trd:#B8973A;--note:#E0B84C;--tk:#2A382F}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
+a{color:var(--acc)}a:hover{color:var(--ink)}
+.lb{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.g{color:var(--ink2)}
+.st{display:grid;grid-template-columns:200px 14px minmax(0,1fr);column-gap:24px}
+.m{text-align:right;padding-bottom:40px}
+.tm{font-family:Gloock,Georgia,serif;font-size:28px;line-height:1.2}
+.n{display:flex;flex-direction:column;align-items:center}
+.dot{flex:none;width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:2px solid var(--acc);background:var(--paper)}
+.dot.f{background:var(--acc)}
+.dot.k{border-radius:0;background:var(--ink);border-color:var(--ink)}
+.ln{flex:1;width:2px;background:var(--acc)}
+.c{padding-bottom:40px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-start;min-width:0}
+.tx{flex:1 1 240px;min-width:0;max-width:60ch}
+.kd{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.h3{margin:4px 0 0;font-family:Gloock,Georgia,serif;font-weight:400;font-size:26px;line-height:1.2}
+.h2{margin:6px 0 0;font-family:Gloock,Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.1}
+.dn{font-family:Gloock,Georgia,serif;font-size:76px;line-height:.85;color:var(--acc)}
+.op{border-top:1px solid var(--rule);padding-top:32px}
+.d{margin:8px 0 0}
+.nt{margin:10px 0 0;font-style:italic;font-size:15px;color:var(--note)}
+.pr{display:inline-flex;align-items:stretch;max-width:100%;margin-top:16px;background:var(--tk);color:var(--ink);border-radius:6px}
+.pl{position:relative;flex:none;display:flex;align-items:center;max-width:9em;padding:10px 14px;border-right:2px dashed var(--paper);font-size:11px;font-weight:700;letter-spacing:.1em;line-height:1.3;text-transform:uppercase}
+.pl::before,.pl::after{content:"";position:absolute;right:-8px;width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.pl::before{top:-7px}.pl::after{bottom:-7px}
+.pb{display:flex;flex-direction:column;justify-content:center;padding:8px 18px 9px;min-width:0}
+.pv{font-family:Gloock,Georgia,serif;font-size:26px;line-height:1.1}
+.pu{font-size:12px;line-height:1.35}
+.pr.pd{background:var(--acc);color:var(--paper)}
+.tp{position:relative;background:var(--trf);color:var(--trb);font-weight:700;font-size:14px;padding:4px 12px 4px 26px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%)}
+.tp::before{content:"";position:absolute;left:13px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--trb)}
+.fg{margin:0;flex:0 1 300px;min-width:0}
+.fg figcaption{margin-top:6px;font-size:12px;color:var(--ink2)}
+.slot{background:var(--slot);color:var(--slot-ink);font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center}
+.tr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;text-align:center;background:var(--trb);color:var(--trf);border-top:1.5px dashed var(--trd);border-bottom:1.5px dashed var(--trd);padding:14px 20px}
+.rt{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.stub{width:2px;height:32px;background:var(--acc);margin-left:230px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tab{flex:none;min-height:52px;padding:6px 14px;background:transparent;border:0;border-bottom:3px solid transparent;color:var(--ink2);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+@media(max-width:680px){.st{grid-template-columns:14px minmax(0,1fr);column-gap:16px}.m{grid-column:2;grid-row:1;text-align:left;padding-bottom:8px}.n{grid-column:1;grid-row:1 / span 2}.c{grid-column:2}.stub{margin-left:6px}.dn{font-size:56px}}
+main section[hidden]{display:none}
+@media print{.tabs{display:none!important}main section[hidden]{display:block}}
+</style>
+</head>
+<body>
+<div style="max-width: 1000px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box">
+
+<header>
+<div class="lb" style="color: var(--acc)">Itinerário · 24 jan a 02 fev 2027</div>
+<h1 style="margin: 14px 0 0; font-family: Gloock, Georgia, serif; font-weight: 400; font-size: clamp(40px, 7.4vw, 88px); line-height: 1; letter-spacing: -.01em; max-width: 14ch">Manaus, Joinville, Curitiba e de volta</h1>
+<p style="margin: 22px 0 0; max-width: 56ch; font-size: 19px; color: var(--ink2)">O plano completo, do primeiro voo ao último: voos, paradas, traslados e atrações, na ordem em que acontecem. Dez dias, quatro voos, dois trechos de ônibus, cinco pessoas.</p>
+</header>
+
+<nav class="tabs" aria-label="Dias da viagem" style="margin: 40px 0 0">
+<button type="button" class="tab" data-day="0" aria-pressed="false"><span style="display: block">Tudo</span><span style="display: block; font-size: 12px; font-weight: 400">Completo</span></button>
+<button type="button" class="tab" data-day="1" aria-pressed="true"><span style="display: block">Dia 1</span><span style="display: block; font-size: 12px; font-weight: 400">24 jan</span></button>
+<button type="button" class="tab" data-day="2" aria-pressed="false"><span style="display: block">Dia 2</span><span style="display: block; font-size: 12px; font-weight: 400">25 jan</span></button>
+<button type="button" class="tab" data-day="3" aria-pressed="false"><span style="display: block">Dia 3</span><span style="display: block; font-size: 12px; font-weight: 400">26 jan</span></button>
+<button type="button" class="tab" data-day="4" aria-pressed="false"><span style="display: block">Dia 4</span><span style="display: block; font-size: 12px; font-weight: 400">27 jan</span></button>
+<button type="button" class="tab" data-day="5" aria-pressed="false"><span style="display: block">Dia 5</span><span style="display: block; font-size: 12px; font-weight: 400">28 jan</span></button>
+<button type="button" class="tab" data-day="6" aria-pressed="false"><span style="display: block">Dia 6</span><span style="display: block; font-size: 12px; font-weight: 400">29 jan</span></button>
+<button type="button" class="tab" data-day="7" aria-pressed="false"><span style="display: block">Dia 7</span><span style="display: block; font-size: 12px; font-weight: 400">30 jan</span></button>
+<button type="button" class="tab" data-day="8" aria-pressed="false"><span style="display: block">Dia 8</span><span style="display: block; font-size: 12px; font-weight: 400">31 jan</span></button>
+<button type="button" class="tab" data-day="9" aria-pressed="false"><span style="display: block">Dia 9</span><span style="display: block; font-size: 12px; font-weight: 400">01 fev</span></button>
+<button type="button" class="tab" data-day="10" aria-pressed="false"><span style="display: block">Dia 10</span><span style="display: block; font-size: 12px; font-weight: 400">02 fev</span></button>
+</nav>
+
+<main>
+<section id="d1" aria-label="Dia 1">
+<div class="st op">
+<div class="m"><div class="dn">01</div></div>
+<div class="n"><div class="dot k"></div><div class="ln"></div></div>
+<div class="c"><div><div class="lb">Dia 1 · Dom · 24 jan</div><h2 class="h2">Manaus a Joinville</h2></div></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Saída</div><div class="tm">02:35</div><div style="font-weight: 600">Manaus</div><div class="g">Eduardo Gomes (MAO)</div><div class="lb" style="margin-top: 20px">Duração</div><div style="font-weight: 600">3h40</div></div>
+<div class="n"><div class="dot f"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Voo · Azul 4383</div><h3 class="h3">Manaus → Campinas</h3><p class="d">Bagagem de mão incluída, sem bagagem despachada.</p><div class="pr pd"><span class="pl">Passagem, ida e volta</span><span class="pb"><span class="pv">R$ 1.646,33</span><span class="pu">por pessoa · já paga</span></span></div></div></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Chegada</div><div class="tm">07:15</div><div style="font-weight: 600">Campinas</div><div class="g">Viracopos (VCP)</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><strong>Conexão em Viracopos</strong><span class="rt">troca de avião</span><span style="font-weight: 600">2h</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Saída</div><div class="tm">09:15</div><div style="font-weight: 600">Campinas</div><div class="g">Viracopos (VCP)</div><div class="lb" style="margin-top: 20px">Duração</div><div style="font-weight: 600">1h20</div></div>
+<div class="n"><div class="dot f"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Voo · Azul 4333</div><h3 class="h3">Campinas → Joinville</h3></div></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Chegada</div><div class="tm">10:35</div><div style="font-weight: 600">Joinville</div><div class="g">Aeroporto de Joinville, Av. Santos Dumont, 9000 (JOI)</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><strong>Traslado</strong><span class="rt">aeroporto à casa dos parentes no Iririú, de carro</span><span style="font-weight: 600">≈ 20 a 30 min</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Dom · 24 jan</div><div class="tm">Manhã</div><div>Rua Rio Fortuna, 284, Iririú</div><div class="g">Joinville, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Ponto de apoio</div><h3 class="h3">Casa dos parentes em Joinville</h3><p class="d">Parada para guardar as malas, descansar da madrugada de viagem e comer com a família. Fica como ponto de apoio nos dias de passeio em Joinville.</p></div></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Dom · 24 jan</div><div class="tm">Tarde</div><div>Av. José Vieira, 315, América</div><div class="g">Joinville, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg>Atração</div><h3 class="h3">Escola do Teatro Bolshoi</h3><p class="d">Visita guiada, em conjunto com o Museu da Dança (R. Orestes Guimarães, 406).</p><p class="nt">O site da escola informa visitas de segunda a sexta; conferir o domingo.</p><div class="pr"><span class="pl">Ingresso orçado</span><span class="pb"><span class="pv">R$ 30</span><span class="pu">por pessoa</span></span></div></div><figure class="fg"><img src="fotos/bolshoi.jpg" alt="Escola do Teatro Bolshoi" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: JairAguiarr, CC BY 4.0</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Dom · 24 jan</div><div class="tm">Tarde</div><div>Rua Rio Branco, 229, Centro</div><div class="g">Joinville, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg>Atração</div><h3 class="h3">Rua das Palmeiras</h3><p class="d">Passeio a pé pela alameda e visita ao Museu Nacional de Imigração e Colonização, em frente.</p></div><figure class="fg"><img src="fotos/rua-das-palmeiras.jpg" alt="Rua das Palmeiras" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Eugenio Hansen, OFS, CC BY-SA 4.0</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Dom · 24 jan</div><div class="tm">Noite</div><div>Rua Visconde de Taunay, 1183, Atiradores</div><div class="g">Joinville, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Jantar</div><h3 class="h3">Biergarten</h3><p class="d">Jantar de boas-vindas.</p></div><figure class="fg"><img src="fotos/biergarten.jpg" alt="Biergarten" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Google Maps</figcaption></figure></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><strong>Traslado</strong><span class="rt">Joinville a Araquari, de carro, buscando as malas na casa dos parentes</span><span style="font-weight: 600">≈ 30 min, mais a parada</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Dom · 24 jan</div><div class="tm">Noite</div><div>R. João Agostinho de Carvalho, Volta Redonda</div><div class="g">Araquari, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>Hospedagem</div><h3 class="h3">Casa de parentes em Araquari</h3><p class="d">Hospedagem com a família. Cinco noites, até 29 jan. Número do endereço a confirmar.</p><div class="pr"><span class="pl">Hospedagem</span><span class="pb"><span class="pv">R$ 0</span><span class="pu">casa de parentes, 5 noites</span></span></div></div><div class="slot" style="width: 300px; max-width: 100%; aspect-ratio: 4 / 3">Foto: Casa de parentes em Araquari</div></div>
+</div>
+</section>
+<section id="d2" aria-label="Dia 2">
+<div class="st op">
+<div class="m"><div class="dn">02</div></div>
+<div class="n"><div class="dot k"></div><div class="ln"></div></div>
+<div class="c"><div><div class="lb">Dia 2 · Seg · 25 jan</div><h2 class="h2">Natureza, panoramas e catedral</h2></div></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><strong>Traslado</strong><span class="rt">Araquari a Joinville, de carro, cerca de 30 km</span><span style="font-weight: 600">≈ 30 min</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Seg · 25 jan</div><div class="tm">Manhã</div><div>Rua Pastor Guilherme Rau, s/nº, Saguaçu</div><div class="g">Joinville, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14l3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17zM12 22v-3"/></svg>Atração</div><h3 class="h3">Mirante do Morro da Boa Vista</h3><p class="d">Vista de 360° da cidade e da Baía da Babitonga. Carros não sobem até o topo: a subida é a pé ou de ônibus.</p></div><figure class="fg"><img src="fotos/mirante-de-joinville.jpg" alt="Mirante de Joinville" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Solora Negócios de Turismo, CC BY-SA 4.0</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Seg · 25 jan</div><div class="tm">Tarde</div><div>Rua Pastor Guilherme Rau, 462, Saguaçu</div><div class="g">Joinville, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14l3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17zM12 22v-3"/></svg>Atração</div><h3 class="h3">Parque Zoobotânico</h3><p class="d">Na base do morro.</p><p class="nt">A prefeitura informa funcionamento de terça a domingo; conferir a segunda.</p></div><figure class="fg"><img src="fotos/parque-zoobotanico.jpg" alt="Parque Zoobotânico" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Daniel Vianna/MTur, domínio público</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Seg · 25 jan</div><div class="tm">Tarde</div><div>Rua do Príncipe, 746, Centro</div><div class="g">Joinville, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg>Atração</div><h3 class="h3">Catedral São Francisco Xavier</h3></div><figure class="fg"><img src="fotos/catedral-de-joinville.jpg" alt="Catedral São Francisco Xavier" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Eugenio Hansen, OFS, CC BY-SA 4.0</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Seg · 25 jan</div><div class="tm">Noite</div><div>Rua Dr. João Colin, 393, Centro</div><div class="g">Joinville, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v2M10 2v2M14 2v2"/></svg>Café</div><h3 class="h3">Empadas Jerke</h3><p class="d">Nome corrigido: estava como Empadas Jerken.</p></div><figure class="fg"><img src="fotos/empadas-jerke.jpg" alt="Empadas Jerke" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Google Maps</figcaption></figure></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><strong>Traslado</strong><span class="rt">Joinville a Araquari, de carro</span><span style="font-weight: 600">≈ 30 min</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Seg · 25 jan</div><div class="tm">Noite</div><div>R. João Agostinho de Carvalho, Volta Redonda</div><div class="g">Araquari, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>Hospedagem</div><h3 class="h3">Pernoite em Araquari</h3></div></div>
+</div>
+</section>
+<section id="d3" aria-label="Dia 3">
+<div class="st op">
+<div class="m"><div class="dn">03</div></div>
+<div class="n"><div class="dot k"></div><div class="ln"></div></div>
+<div class="c"><div><div class="lb">Dia 3 · Ter · 26 jan</div><h2 class="h2">Araquari, museus e choperia</h2></div></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Ter · 26 jan</div><div class="tm">Manhã</div><div>Rua Coronel Almeida, Centro</div><div class="g">Araquari, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14l3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17zM12 22v-3"/></svg>Atração</div><h3 class="h3">Parque Refúgio dos Pássaros</h3><p class="d">No mesmo município da hospedagem. Número a confirmar: as fontes citam 420 e 60.</p></div><figure class="fg"><img src="fotos/parque-refugio-dos-passaros.jpg" alt="Parque Refúgio dos Pássaros" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Google Maps</figcaption></figure></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><strong>Traslado</strong><span class="rt">Araquari a Joinville, de carro</span><span style="font-weight: 600">≈ 30 min</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Ter · 26 jan</div><div class="tm">Tarde</div><div>Rua Lages, 994, América</div><div class="g">Joinville, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg>Atração</div><h3 class="h3">Instituto Juarez Machado</h3></div><figure class="fg"><img src="fotos/instituto-juarez-machado.jpg" alt="Instituto Juarez Machado" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Google Maps</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Ter · 26 jan</div><div class="tm">Tarde</div><div>Servidão Fritz Alt, s/nº, Boa Vista</div><div class="g">Joinville, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg>Atração</div><h3 class="h3">Museu Casa Fritz Alt</h3></div><figure class="fg"><img src="fotos/museu-casa-fritz-alt.jpg" alt="Museu Casa Fritz Alt" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Google Maps</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Ter · 26 jan</div><div class="tm">Noite</div><div>Rua Quinze de Novembro, 4621, Glória</div><div class="g">Joinville, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Jantar</div><h3 class="h3">GutBrau Pórtico</h3><p class="d">Choperia da GutBrau no pórtico da cidade, aberta todos os dias segundo o guia de turismo.</p><p class="nt">A unidade com fábrica e parque fica em outro local (Estrada Motucas, 3122, Vila Nova) e só abre aos sábados, domingos e feriados. Conferir os horários antes de ir.</p></div><figure class="fg"><img src="fotos/gutbrau-expoville.jpg" alt="GutBrau Pórtico" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Google Maps</figcaption></figure></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><strong>Traslado</strong><span class="rt">Joinville a Araquari, de carro</span><span style="font-weight: 600">≈ 30 min</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Ter · 26 jan</div><div class="tm">Noite</div><div>R. João Agostinho de Carvalho, Volta Redonda</div><div class="g">Araquari, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>Hospedagem</div><h3 class="h3">Pernoite em Araquari</h3></div></div>
+</div>
+</section>
+<section id="d4" aria-label="Dia 4">
+<div class="st op">
+<div class="m"><div class="dn">04</div></div>
+<div class="n"><div class="dot k"></div><div class="ln"></div></div>
+<div class="c"><div><div class="lb">Dia 4 · Qua · 27 jan</div><h2 class="h2">Itapema</h2></div></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><strong>Traslado</strong><span class="rt">Araquari a Itapema, de carro pela BR-280 e BR-101</span><span style="font-weight: 600">≈ 1h20 a 2h</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Qua · 27 jan</div><div class="tm">Manhã</div><div>Calçadão da Meia Praia</div><div class="g">Itapema, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>Praia</div><h3 class="h3">Orla e praia de Itapema</h3><p class="d">Caminhada na orla.</p></div><figure class="fg"><img src="fotos/itapema-meia-praia.jpg" alt="Meia Praia, Itapema (foto de 2007)" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: César, domínio público</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Qua · 27 jan</div><div class="tm">Tarde</div><div>[LOCAL A DEFINIR]</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>A confirmar</div><h3 class="h3">Tarde em aberto</h3><p class="d">Horário vago, a confirmar.</p></div></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><strong>Traslado</strong><span class="rt">Itapema a Araquari, de carro pela BR-101 e BR-280</span><span style="font-weight: 600">≈ 1h20 a 2h</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Qua · 27 jan</div><div class="tm">Noite</div><div>R. João Agostinho de Carvalho, Volta Redonda</div><div class="g">Araquari, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>Hospedagem</div><h3 class="h3">Pernoite em Araquari</h3></div></div>
+</div>
+</section>
+<section id="d5" aria-label="Dia 5">
+<div class="st op">
+<div class="m"><div class="dn">05</div></div>
+<div class="n"><div class="dot k"></div><div class="ln"></div></div>
+<div class="c"><div><div class="lb">Dia 5 · Qui · 28 jan</div><h2 class="h2">Beto Carrero World</h2></div></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><strong>Traslado em grupo</strong><span class="rt">Araquari a Penha, de carro pela BR-280 e BR-101</span><span style="font-weight: 600">Saída às 07:30 · ≈ 1h</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Qui · 28 jan</div><div class="tm">Dia todo</div><div>Rua Inácio Francisco de Souza, 1597, Armação</div><div class="g">Penha, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Parque</div><h3 class="h3">Beto Carrero World</h3><p class="d">Entrada com o passaporte antecipado. Áreas temáticas, montanhas-russas, show Hot Wheels e Madagascar Circus Show.</p><div class="pr"><span class="pl">Passaporte orçado</span><span class="pb"><span class="pv">R$ 170</span><span class="pu">por pessoa</span></span></div></div><figure class="fg"><img src="fotos/beto-carrero-world.jpg" alt="Beto Carrero World" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Google Maps</figcaption></figure></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><strong>Traslado</strong><span class="rt">Penha a Araquari, no fim da tarde</span><span style="font-weight: 600">≈ 1h, mais com trânsito</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Qui · 28 jan</div><div class="tm">Noite</div><div>R. João Agostinho de Carvalho, Volta Redonda</div><div class="g">Araquari, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>Hospedagem</div><h3 class="h3">Última noite em Araquari</h3></div></div>
+</div>
+</section>
+<section id="d6" aria-label="Dia 6">
+<div class="st op">
+<div class="m"><div class="dn">06</div></div>
+<div class="n"><div class="dot k"></div><div class="ln"></div></div>
+<div class="c"><div><div class="lb">Dia 6 · Sex · 29 jan</div><h2 class="h2">Araquari a Curitiba</h2></div></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><strong>Traslado</strong><span class="rt">Araquari à Rodoviária de Joinville, de carro, com as malas</span><span style="font-weight: 600">≈ 30 min</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Sex · 29 jan</div><div class="tm">[HORÁRIO]</div><div>Rua Paraíba, 769, Anita Garibaldi</div><div class="g">Joinville, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Parada</div><h3 class="h3">Rodoviária de Joinville</h3></div></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3M9 18h5"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></svg><strong>Ônibus</strong><span class="rt">Rodoviária de Joinville à Rodoferroviária de Curitiba, cerca de 130 km</span><span style="font-weight: 600">[HORÁRIO] · 2h a 2h30</span><span class="tp">≈ R$ 45 por pessoa</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Sex · 29 jan</div><div class="tm">Tarde</div><div>[ENDEREÇO]</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>Hospedagem</div><h3 class="h3">Airbnb em Curitiba</h3><p class="d">Check-in. Quatro noites, até 02 fev. Hospedagem a reservar.</p><div class="pr"><span class="pl">Diária orçada</span><span class="pb"><span class="pv">R$ 120</span><span class="pu">por pessoa por noite · R$ 480 nas 4 noites</span></span></div></div><div class="slot" style="width: 300px; max-width: 100%; aspect-ratio: 4 / 3">Foto: Airbnb em Curitiba</div></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Sex · 29 jan</div><div class="tm">Tarde</div><div>Praça do Japão, Água Verde</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14l3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17zM12 22v-3"/></svg>Atração</div><h3 class="h3">Praça do Japão</h3><p class="d">Passeio leve.</p></div><figure class="fg"><img src="fotos/praca-do-japao.jpg" alt="Praça do Japão" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Eugenio Hansen, OFS, CC BY-SA 4.0</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Sex · 29 jan</div><div class="tm">Tarde</div><div>Rua Gutemberg, 585, Batel</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v2M10 2v2M14 2v2"/></svg>Café</div><h3 class="h3">Soleil Café</h3><p class="d">Endereço de uma única fonte; conferir.</p></div><figure class="fg"><img src="fotos/soleil-cafe.jpg" alt="Soleil Café" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Google Maps</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Sex · 29 jan</div><div class="tm">Noite</div><div>Rua Saldanha Marinho, 1219, Centro</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Jantar</div><h3 class="h3">Pasta Basta</h3><p class="d">Jantar com reserva.</p></div><figure class="fg"><img src="fotos/pasta-basta.jpg" alt="Pasta Basta" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Google Maps</figcaption></figure></div>
+</div>
+</section>
+<section id="d7" aria-label="Dia 7">
+<div class="st op">
+<div class="m"><div class="dn">07</div></div>
+<div class="n"><div class="dot k"></div><div class="ln"></div></div>
+<div class="c"><div><div class="lb">Dia 7 · Sáb · 30 jan</div><h2 class="h2">Parques de Curitiba</h2></div></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Sáb · 30 jan</div><div class="tm">Manhã</div><div>Rua Engenheiro Ostoja Roguski, Jardim Botânico</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14l3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17zM12 22v-3"/></svg>Atração</div><h3 class="h3">Jardim Botânico</h3><p class="d">O cartão-postal da cidade, com a estufa de ferro e vidro.</p></div><figure class="fg"><img src="fotos/jardim-botanico.jpg" alt="Jardim Botânico" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Rodrigo.Argenton, CC BY-SA 4.0</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Sáb · 30 jan</div><div class="tm">Tarde</div><div>Rua Niccolo Paganini, s/nº, Vista Alegre</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14l3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17zM12 22v-3"/></svg>Atração</div><h3 class="h3">Bosque Alemão</h3></div><figure class="fg"><img src="fotos/bosque-alemao.jpg" alt="Bosque Alemão" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Google Maps</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Sáb · 30 jan</div><div class="tm">Tarde</div><div>Rua Oswaldo Maciel, 97, Taboão</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14l3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17zM12 22v-3"/></svg>Atração</div><h3 class="h3">Parque Tanguá</h3><p class="d">Pôr do sol.</p></div><figure class="fg"><img src="fotos/parque-tangua.jpg" alt="Parque Tanguá" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Marinelson Almeida, CC BY 2.0</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Sáb · 30 jan</div><div class="tm">Noite</div><div>Av. Vicente Machado, 866, Batel</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Jantar</div><h3 class="h3">Matagal Bar</h3><p class="d">Sushi. Aberto de quarta a sábado, das 19h à meia-noite, segundo notícias de outubro de 2025.</p></div><figure class="fg"><img src="fotos/matagal-bar.jpg" alt="Matagal Bar" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Google Maps</figcaption></figure></div>
+</div>
+</section>
+<section id="d8" aria-label="Dia 8">
+<div class="st op">
+<div class="m"><div class="dn">08</div></div>
+<div class="n"><div class="dot k"></div><div class="ln"></div></div>
+<div class="c"><div><div class="lb">Dia 8 · Dom · 31 jan</div><h2 class="h2">Feira, PIB Curitiba e ícones culturais</h2></div></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Dom · 31 jan</div><div class="tm">Manhã</div><div>Largo da Ordem e Praça Garibaldi, Centro Histórico</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Feira</div><h3 class="h3">Feira do Largo da Ordem</h3><p class="d">Aos domingos, das 9h às 14h. Nome corrigido: estava como Feira da Glória.</p></div><figure class="fg"><img src="fotos/feira-do-largo-da-ordem.jpg" alt="Feira do Largo da Ordem" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Marcus M. Bezerra, CC BY-SA 2.5</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Dom · 31 jan</div><div class="tm">Manhã</div><div>Rua Bento Viana, 1200, Batel</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg>Visita</div><h3 class="h3">Primeira Igreja Batista de Curitiba</h3><p class="d">Cultos de domingo às 9h, 11h e 19h, segundo o site da igreja.</p></div><figure class="fg"><img src="fotos/pib-curitiba.jpg" alt="Primeira Igreja Batista de Curitiba" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Google Maps</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Dom · 31 jan</div><div class="tm">Tarde</div><div>Rua Marechal Hermes, 999, Centro Cívico</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg>Atração</div><h3 class="h3">Museu Oscar Niemeyer (MON)</h3><div class="pr"><span class="pl">Ingressos orçados</span><span class="pb"><span class="pv">R$ 45</span><span class="pu">por pessoa, com a Ópera de Arame</span></span></div></div><figure class="fg"><img src="fotos/museu-oscar-niemeyer.jpg" alt="Museu Oscar Niemeyer" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Marinelson Almeida, CC BY 2.0</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Dom · 31 jan</div><div class="tm">Tarde</div><div>Rua João Gava, 970, Abranches</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg>Atração</div><h3 class="h3">Ópera de Arame</h3><div class="pr"><span class="pl">Ingresso orçado</span><span class="pb"><span class="pv">Com o MON</span><span class="pu">R$ 45 pelos dois</span></span></div></div><figure class="fg"><img src="fotos/opera-de-arame.jpg" alt="Ópera de Arame" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Vanderlei Bissiato, CC BY-SA 3.0</figcaption></figure></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Dom · 31 jan</div><div class="tm">Noite</div><div>Rua Buenos Aires, 50, Batel</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v2M10 2v2M14 2v2"/></svg>Café</div><h3 class="h3">Hard Rock Cafe</h3></div><figure class="fg"><img src="fotos/hard-rock-cafe.jpg" alt="Hard Rock Cafe Curitiba" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Fronteira, CC BY-SA 4.0</figcaption></figure></div>
+</div>
+</section>
+<section id="d9" aria-label="Dia 9">
+<div class="st op">
+<div class="m"><div class="dn">09</div></div>
+<div class="n"><div class="dot k"></div><div class="ln"></div></div>
+<div class="c"><div><div class="lb">Dia 9 · Seg · 01 fev</div><h2 class="h2">Serra do Mar e Morretes</h2></div></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1M9 15l-1-1M15 15l1-1M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5zM8 19l-2 3M16 19l2 3"/></svg><strong>Trem da Serra Verde Express</strong><span class="rt">Rodoferroviária de Curitiba a Morretes, pela Mata Atlântica</span><span style="font-weight: 600">Partida ≈ 08:30 · ≈ 4h</span><span class="tp">R$ 390 por pessoa, com o barreado</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Seg · 01 fev</div><div class="tm">Almoço</div><div>Margem do rio Nhundiaquara, centro histórico</div><div class="g">Morretes, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Almoço</div><h3 class="h3">Barreado em Morretes</h3><p class="d">Barreado com frutos do mar, incluído no pacote do trem. Restaurante a escolher.</p><div class="pr"><span class="pl">Almoço</span><span class="pb"><span class="pv">Incluído</span><span class="pu">no pacote do trem</span></span></div></div><figure class="fg"><img src="fotos/morretes.jpg" alt="Morretes e o rio Nhundiaquara" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Saturnalia0, CC0</figcaption></figure></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><strong>Van</strong><span class="rt">Morretes a Curitiba, pela Estrada da Graciosa, cerca de 75 km</span><span style="font-weight: 600">≈ 1h30 a 2h30, com paradas</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Seg · 01 fev</div><div class="tm">Noite</div><div>Av. Manoel Ribas, Santa Felicidade</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Jantar</div><h3 class="h3">Jantar de encerramento</h3><p class="d">Restaurante a escolher.</p></div><figure class="fg"><img src="fotos/santa-felicidade.jpg" alt="Portal de Santa Felicidade" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: DAR7 e Eloy Olindo Setti, CC BY-SA 4.0</figcaption></figure></div>
+</div>
+</section>
+<section id="d10" aria-label="Dia 10">
+<div class="st op">
+<div class="m"><div class="dn">10</div></div>
+<div class="n"><div class="dot k"></div><div class="ln"></div></div>
+<div class="c"><div><div class="lb">Dia 10 · Ter · 02 fev</div><h2 class="h2">Curitiba a Manaus</h2></div></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Ter · 02 fev</div><div class="tm">Manhã</div><div>Av. Sete de Setembro, 1865, Centro</div><div class="g">Curitiba, PR</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Compras</div><h3 class="h3">Mercado Municipal de Curitiba</h3><p class="d">Lembranças, queijos e vinhos locais.</p></div><figure class="fg"><img src="fotos/mercado-municipal.jpg" alt="Mercado Municipal de Curitiba" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption>Foto: Simplus Menegati, CC BY-SA 4.0</figcaption></figure></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3M9 18h5"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></svg><strong>Ônibus</strong><span class="rt">Rodoferroviária de Curitiba à Rodoviária de Joinville, cerca de 130 km</span><span style="font-weight: 600">[HORÁRIO] · 2h a 2h30</span><span class="tp">≈ R$ 45 por pessoa</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Ter · 02 fev</div><div class="tm">Tarde</div><div>Rua Paraíba, 769, Anita Garibaldi</div><div class="g">Joinville, SC</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Parada</div><h3 class="h3">Rodoviária de Joinville</h3></div></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><strong>Traslado</strong><span class="rt">rodoviária ao aeroporto, na Av. Santos Dumont, 9000</span><span style="font-weight: 600">≈ 25 a 35 min · chegar até as 17:00</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Saída</div><div class="tm">19:00</div><div style="font-weight: 600">Joinville</div><div class="g">Aeroporto de Joinville (JOI)</div><div class="lb" style="margin-top: 20px">Duração</div><div style="font-weight: 600">1h20</div></div>
+<div class="n"><div class="dot f"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Voo · Azul 4337</div><h3 class="h3">Joinville → Campinas</h3></div></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Chegada</div><div class="tm">20:20</div><div style="font-weight: 600">Campinas</div><div class="g">Viracopos (VCP)</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"></div>
+</div>
+<div class="tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><strong>Conexão em Viracopos</strong><span class="rt">troca de avião</span><span style="font-weight: 600">2h35</span></div>
+<div class="stub"></div>
+<div class="st">
+<div class="m"><div class="lb">Saída</div><div class="tm">22:55</div><div style="font-weight: 600">Campinas</div><div class="g">Viracopos (VCP)</div><div class="lb" style="margin-top: 20px">Duração</div><div style="font-weight: 600">3h45</div></div>
+<div class="n"><div class="dot f"></div><div class="ln"></div></div>
+<div class="c"><div class="tx"><div class="kd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Voo · Azul 4451</div><h3 class="h3">Campinas → Manaus</h3></div></div>
+</div>
+<div class="st">
+<div class="m"><div class="lb">Chegada · qua 03 fev</div><div class="tm">01:40</div><div style="font-weight: 600">Manaus</div><div class="g">Eduardo Gomes (MAO)</div></div>
+<div class="n"><div class="dot"></div><div class="ln"></div></div>
+<div class="c"></div>
+</div>
+</section>
+</main>
+
+<footer style="margin-top: 24px; border-top: 1px solid var(--rule); padding-top: 20px; color: var(--ink2); font-size: 13px; max-width: 75ch">
+<p style="margin: 0">Roteiro provisório. Itens entre colchetes ainda não foram definidos. Endereços e horários vêm de pesquisa na web em 13/12/2026 e podem ter mudado: confira antes de viajar. As durações dos traslados são estimativas sem trânsito pesado; na BR-101, em alta temporada, o tempo pode passar bastante disso. Os valores são estimativas do roteiro, não cotações; só as passagens já foram pagas.</p>
+<p style="margin: 10px 0 0">Fotos da Wikimedia Commons, com autor e licença na legenda, e fotos da busca do Google e do Google Maps, de autoria não identificada, para uso pessoal.</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.tab');
+  function show(day) {
+    for (var i = 1; i <= 10; i++) document.getElementById('d' + i).hidden = !(day === 0 || day === i);
+    tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(Number(t.dataset.day) === day)); });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(Number(t.dataset.day)); }); });
+  var m = /^#d(\d+)$/.exec(location.hash);
+  show(m ? Number(m[1]) : 1);
+})();
+</script>
+</body>
+</html>
